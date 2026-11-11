@@ -1,0 +1,13 @@
+# Serve the .webp copy when the browser accepts WebP and the file exists.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_ACCEPT} image/webp
+RewriteCond %{REQUEST_FILENAME} ^(.+)\.(jpe?g|png)$
+RewriteCond %1.webp -f
+RewriteRule ^(.+)\.(jpe?g|png)$ $1.webp [T=image/webp,L]
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.(jpe?g|png|webp)$">
+Header append Vary Accept
+</FilesMatch>
+</IfModule>
