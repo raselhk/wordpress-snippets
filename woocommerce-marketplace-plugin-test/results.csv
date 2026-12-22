@@ -1,0 +1,11 @@
+measure,woocommerce_only,dokan_lite_5.3.11,wcfm_marketplace_3.8.4,wc_vendors_2.7.4.1
+order_records_per_three_vendor_checkout,1,4,1,4
+queries_per_checkout_median_run_1_60_orders,266,1783,460,927
+queries_per_checkout_median_run_2_60_orders,266,1779,460,927
+queries_shop_page,81,93,108,115
+queries_product_page,88,105,122,125
+queries_vendor_store_page,,92,105,115
+queries_vendor_dashboard_home,,117,161,227
+own_database_tables,,7,35,2
+declares_hpos_support,,yes,yes,yes
+declares_block_checkout_support,,yes,not declared,yes
