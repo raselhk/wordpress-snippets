@@ -1,0 +1,8 @@
+fix,checkout_step,before_ms,after_ms,buyers_per_setting,note
+Send order emails after the order,place order,1858,659,12,two emails set to 500 ms each
+Turn on OPcache,open checkout,1454,416,20,faster in 20 of 20 pairs
+Fast shipping carrier answer,change ZIP code,957,199,12,carrier set to 800 ms
+Add Redis object cache,open checkout,241,152,21,place order did not improve (558 and 590)
+Clean up 5.3 MB of autoloaded options,open checkout,231,206,20,within normal variation
+Move orders to HPOS,place order,500,480,21,50000 past orders; no real difference
+Find an order by email with HPOS,staff lookup,67,2,9,50000 past orders

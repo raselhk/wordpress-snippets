@@ -1,0 +1,11 @@
+name: ckl
+services:
+  db: {image: "mariadb:11", environment: {MARIADB_DATABASE: wp, MARIADB_USER: wp, MARIADB_PASSWORD: wp, MARIADB_ROOT_PASSWORD: root}, command: ["--innodb-buffer-pool-size=512M"], volumes: ["db:/var/lib/mysql"]}
+  redis: {image: "redis:7-alpine"}
+  web:
+    build: .
+    depends_on: [db, redis]
+    ports: ["127.0.0.1:8099:80"]
+    environment: {WORDPRESS_DB_HOST: db, WORDPRESS_DB_USER: wp, WORDPRESS_DB_PASSWORD: wp, WORDPRESS_DB_NAME: wp, WORDPRESS_CONFIG_EXTRA: "define('WP_REDIS_HOST','redis'); define('DISABLE_WP_CRON',true); define('AUTOMATIC_UPDATER_DISABLED',true);"}
+    volumes: ["html:/var/www/html"]
+volumes: {db: {}, html: {}}
